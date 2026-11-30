@@ -4,6 +4,7 @@
 
 const { buildOwnerEmailHTML, buildClientReceiptHTML, sendBrevoEmail } = require('./_brevo');
 const { createEnquiryTask } = require('./_asana');
+const { botReason, logBlocked } = require('./_spam');
 
 module.exports = async (req, res) => {
   if (req.method !== 'POST') {
@@ -25,8 +26,11 @@ module.exports = async (req, res) => {
   }
   body = body || {};
 
-  // Honeypot
-  if (body._gotcha) {
+  // Bot filter (honeypot, fill time, placeholder names). Bots get a normal
+  // success response so they don't adapt; nothing is emailed or sent to Asana.
+  const blocked = botReason(body);
+  if (blocked) {
+    logBlocked('cruise', blocked, body);
     return res.status(200).json({ ok: true });
   }
 

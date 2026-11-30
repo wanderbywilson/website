@@ -320,6 +320,7 @@
                 try {
                     const formData = new FormData(form);
                     const payload = Object.fromEntries(formData.entries());
+                    payload._ft = String(Math.round(performance.now()));  // ms since page load; server rejects bot-speed fills
                     const res = await fetch(form.action, {
                         method: 'POST',
                         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },

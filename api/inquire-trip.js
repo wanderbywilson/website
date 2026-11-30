@@ -4,6 +4,7 @@
 
 const { buildOwnerEmailHTML, buildClientReceiptHTML, sendBrevoEmail } = require('./_brevo');
 const { createEnquiryTask } = require('./_asana');
+const { botReason, logBlocked } = require('./_spam');
 
 module.exports = async (req, res) => {
   // Basic CORS + method check (we only POST from our own forms)
@@ -27,9 +28,12 @@ module.exports = async (req, res) => {
   }
   body = body || {};
 
-  // Honeypot — bots usually fill the hidden _gotcha field
-  if (body._gotcha) {
-    return res.status(200).json({ ok: true });  // silently succeed
+  // Bot filter (honeypot, fill time, placeholder names). Bots get a normal
+  // success response so they don't adapt; nothing is emailed or sent to Asana.
+  const blocked = botReason(body);
+  if (blocked) {
+    logBlocked('trip', blocked, body);
+    return res.status(200).json({ ok: true });
   }
 
   // Required-ish fields
