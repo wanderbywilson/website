@@ -1,7 +1,8 @@
 // POST /api/inquire-hotel — VIP hotel booking inquiry endpoint.
 // Same pattern as inquire-trip but with hotel-specific labeling.
 
-const { buildOwnerEmailHTML, buildClientReceiptHTML, sendBrevoEmail } = require('./_brevo');
+const crypto = require('crypto');
+const { buildOwnerEmailHTML, buildClientReceiptHTML, sendBrevoEmail, escapeHtml } = require('./_brevo');
 const { createEnquiryTask } = require('./_asana');
 const { botReason, logBlocked } = require('./_spam');
 
@@ -24,6 +25,13 @@ module.exports = async (req, res) => {
     }
   }
   body = body || {};
+
+  // Villa inquiries from the Rental Escapes white-label site arrive here from
+  // the Gmail Apps Script (scripts/villa-inquiry-gmail.gs), not a browser.
+  // They are checked by a shared secret instead of the bot filter.
+  if (body.form_type === 'villa') {
+    return handleVillaInquiry(req, res, body, apiKey);
+  }
 
   // Bot filter (honeypot, fill time, placeholder names). Bots get a normal
   // success response so they don't adapt; nothing is emailed or sent to Asana.
@@ -92,3 +100,88 @@ module.exports = async (req, res) => {
 
   return res.status(200).json({ ok: true });
 };
+
+// ── Villa inquiries (Rental Escapes → Gmail → Apps Script → here) ─────────
+// Wilson already gets Rental Escapes' own email, so there's no owner email.
+// Steps: client receipt (quote-first villa copy) → Asana task tagged
+// "Villa Inquiry". Receipt failure returns 502 so the script retries on its
+// next run; nothing has been created at that point, so a retry can't
+// double up. dry_run returns the rendered receipt without sending anything.
+
+const VILLA_FIELDS = ['villa', 'location', 'check_in', 'check_out', 'guests', 'budget', 'phone', 'message'];
+
+function secretOk(req) {
+  const expected = process.env.VILLA_INQUIRY_SECRET || '';
+  const got = String((req.headers && req.headers['x-villa-secret']) || '');
+  if (!expected || got.length !== expected.length) return false;
+  return crypto.timingSafeEqual(Buffer.from(got), Buffer.from(expected));
+}
+
+async function handleVillaInquiry(req, res, body, apiKey) {
+  if (!process.env.VILLA_INQUIRY_SECRET) {
+    return res.status(500).json({ error: 'VILLA_INQUIRY_SECRET not configured on the server' });
+  }
+  if (!secretOk(req)) return res.status(401).json({ error: 'Unauthorized' });
+
+  const clientEmail = String(body.email || '').trim();
+  if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(clientEmail)) {
+    return res.status(400).json({ error: 'A valid guest email is required.' });
+  }
+  const clientName = [body.first_name, body.last_name].filter(Boolean).join(' ').trim();
+
+  // Receipt "For your records" rows: only the villa fields, in order, escaped.
+  // _villa_name stays raw (the receipt body escapes it; '_' keys skip the rows).
+  const receiptFields = { first_name: body.first_name || '', _villa_name: String(body.villa || '') };
+  for (const k of VILLA_FIELDS) {
+    if (body[k]) receiptFields[k] = escapeHtml(String(body[k]));
+  }
+  const clientHtml = buildClientReceiptHTML({ formType: 'villa', fields: receiptFields, clientName });
+
+  // Asana gets everything, including the villa page link and property id.
+  const asanaFields = {};
+  for (const k of [...VILLA_FIELDS, 'villa_url', 'property_id']) {
+    if (body[k]) asanaFields[k] = String(body[k]);
+  }
+
+  if (body.dry_run) {
+    const { buildTaskTitle, buildTaskNotes, subtasksForFormType } = require('./_asana');
+    return res.status(200).json({
+      ok: true,
+      dry_run: true,
+      to: clientEmail,
+      subject: 'Thank you for your inquiry!',
+      html: clientHtml,
+      asana: {
+        title: buildTaskTitle({ clientName, fields: asanaFields }),
+        notes: buildTaskNotes({ fields: asanaFields, formType: 'villa', clientEmail }),
+        subtasks: subtasksForFormType('villa').map(s => s.name),
+      },
+    });
+  }
+
+  const clientResult = await sendBrevoEmail({
+    apiKey,
+    to: clientEmail,
+    toName: clientName || clientEmail,
+    sender: { name: 'Wilson Schubert', email: 'wilson@wanderbywilson.com' },
+    replyTo: { email: 'wilson@wanderbywilson.com', name: 'Wilson Schubert' },
+    subject: 'Thank you for your inquiry!',
+    html: clientHtml
+  });
+  if (!clientResult.ok) {
+    console.error('Villa receipt send failed:', clientResult.error);
+    return res.status(502).json({ error: 'Receipt send failed', detail: clientResult.error });
+  }
+
+  const asanaResult = await createEnquiryTask({
+    formType: 'villa',
+    fields: asanaFields,
+    clientName,
+    clientEmail
+  });
+  if (!asanaResult.ok) {
+    console.error('Villa Asana task failed (non-fatal):', asanaResult.error);
+  }
+
+  return res.status(200).json({ ok: true, receipt: true, asana: !!asanaResult.ok, taskGid: asanaResult.taskGid || null });
+}

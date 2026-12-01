@@ -37,6 +37,7 @@ const TAG_BY_FORM_TYPE = {
   custom_trip:   'Trip Inquiry',
   hotel_booking: 'Hotel Inquiry',
   cruise:        'Cruise Inquiry',
+  villa:         'Villa Inquiry',
 };
 
 // Slugged form values → readable labels for custom field display
@@ -110,6 +111,21 @@ async function findTagGids(apiKey) {
   return _tagGidByName;
 }
 
+/** Create a workspace tag when it doesn't exist yet (e.g. "Villa Inquiry"
+ *  the first time a villa inquiry comes in). Adds it to the cache. */
+async function ensureTagGid(tagName, apiKey) {
+  const map = await findTagGids(apiKey);
+  const key = tagName.toLowerCase();
+  if (map.get(key)) return map.get(key);
+  const created = await asanaFetch('/tags', apiKey, {
+    method: 'POST',
+    body: JSON.stringify({ data: { name: tagName, workspace: WORKSPACE_GID, color: 'dark-green' } })
+  });
+  const gid = created.data && created.data.gid;
+  if (gid) map.set(key, gid);
+  return gid;
+}
+
 /** Resolve project-attached custom field GIDs by name (cached).
  *  Free-tier Asana returns 402 on this endpoint — treat that as
  *  "no custom fields available" rather than a hard error, so the
@@ -165,6 +181,14 @@ function subtasksForFormType(formType) {
       { name: 'Send booking confirmation' },
     ];
   }
+  if (formType === 'villa') {
+    // Quote first, like hotel-only requests (Wilson, 2026-12-01). No call link.
+    return [
+      { name: 'Reply within 48 hours', due_on: tomorrow },
+      { name: 'Check villa availability + rates with Rental Escapes' },
+      { name: 'Send villa quote' },
+    ];
+  }
   if (formType === 'cruise') {
     return [
       { name: 'Reply within 48 hours', due_on: tomorrow },
@@ -184,9 +208,9 @@ function subtasksForFormType(formType) {
 function buildTaskTitle({ clientName, fields }) {
   const name = clientName || '(Unknown)';
   const destination = (
-    fields.destinations || fields.hotel || fields.region || fields.cruise_style || ''
+    fields.destinations || fields.hotel || fields.villa || fields.region || fields.cruise_style || ''
   ).trim();
-  const date = formatMonthYear(fields.departure_date || fields.travel_month || fields.checkin || '');
+  const date = formatMonthYear(fields.departure_date || fields.travel_month || fields.checkin || fields.check_in || '');
   const tail = [destination, date].filter(Boolean).join(' - ');
   return tail ? `Enquiry: ${name} - ${tail}` : `Enquiry: ${name}`;
 }
@@ -197,14 +221,18 @@ function buildTaskNotes({ fields, formType, clientEmail }) {
     formType === 'custom_trip'  ? 'Custom Trip Inquiry' :
     formType === 'cruise'       ? 'Cruise Inquiry' :
     formType === 'hotel_booking' ? 'VIP Hotel Booking Inquiry' :
+    formType === 'villa'        ? 'Villa Inquiry' :
                                   'Inquiry';
+  const via = formType === 'villa'
+    ? 'your Rental Escapes villa site (wanderbywilson.luxury-villa-rentals.com)'
+    : 'wanderbywilson.com';
 
-  const lines = [`${typeLabel} — submitted via wanderbywilson.com`, ''];
+  const lines = [`${typeLabel} — submitted via ${via}`, ''];
   if (clientEmail) lines.push(`Reply to: ${clientEmail}`);
   lines.push('');
   lines.push('— Quick send links —');
   lines.push(`Welcome guide: ${WELCOME_GUIDE_URL}`);
-  lines.push(`Intro call booking: ${CALENDLY_URL}`);
+  if (formType !== 'villa') lines.push(`Intro call booking: ${CALENDLY_URL}`);
   lines.push('');
   lines.push('— Form responses —');
 
@@ -241,7 +269,9 @@ async function createEnquiryTask({ projectGid, fields, clientName, clientEmail, 
 
     // Tag for this form type
     const tagName = TAG_BY_FORM_TYPE[formType] || 'Trip Inquiry';
-    const tagGid  = tagMap.get(tagName.toLowerCase());
+    const tagGid  = formType === 'villa'
+      ? await ensureTagGid(tagName, apiKey)
+      : tagMap.get(tagName.toLowerCase());
 
     // Custom field values (only set what we have GIDs for + values for)
     const customFields = {};
@@ -306,4 +336,5 @@ module.exports = {
   findCustomFieldGids,
   buildTaskTitle,
   buildTaskNotes,
+  subtasksForFormType,
 };

@@ -82,6 +82,7 @@ function buildOwnerEmailHTML({ formType, fields, clientName, clientEmail }) {
 function welcomeGuideUrl(formType) {
   const campaign =
     formType === 'hotel_booking' ? 'hotel-inquiry' :
+    formType === 'villa'         ? 'villa-inquiry' :
     formType === 'cruise'        ? 'cruise-inquiry' :
                                    'trip-inquiry';
   return `https://www.wanderbywilson.com/welcome-guide?utm_source=client-receipt&utm_medium=email&utm_campaign=${campaign}`;
@@ -102,10 +103,53 @@ function calendlyUrl(formType) {
  * all three forms). Each form's body is tuned to the client's actual
  * intent — trip planning, hotel-only, or cruise matchmaking.
  */
-function buildReceiptBody(formType) {
+function buildReceiptBody(formType, fields = {}) {
   const BLUE = BRAND_BLUE, GOLD = BRAND_GOLD, IVORY = BRAND_IVORY;
   const WG_URL = welcomeGuideUrl(formType);
   const CAL_URL = calendlyUrl(formType);
+
+  if (formType === 'villa') {
+    // VILLA (Rental Escapes white-label site). Quote first, like hotel-only
+    // requests: no Calendly CTA (Wilson, 2026-12-01). No em dashes, no
+    // perks promises, never say the villa is held.
+    const villa = (fields._villa_name || '').trim();
+    const interest = villa
+      ? `your interest in <strong style="color:${BLUE};">${escapeHtml(villa)}</strong>`
+      : 'your villa inquiry';
+    return `
+        <tr><td style="padding:24px 40px 0 40px;">
+          <p style="font-family:Georgia,serif;font-size:16px;color:#3D4A60;line-height:1.7;margin:0 0 16px 0;">
+            Thank you so much for ${interest}! A private villa is such a special way to travel, and I&rsquo;m so glad you reached out.
+          </p>
+          <p style="font-family:Georgia,serif;font-size:16px;color:#3D4A60;line-height:1.7;margin:0 0 16px 0;">
+            I&rsquo;ve received your details and will personally review them within the next <strong style="color:${BLUE};">48 hours</strong>. From there, I&rsquo;ll confirm availability and rates for your dates and send everything over in a quote.
+          </p>
+          <p style="font-family:Georgia,serif;font-size:16px;color:#3D4A60;line-height:1.7;margin:0 0 26px 0;">
+            If you have anything else to share, like the occasion you&rsquo;re celebrating, who&rsquo;s traveling, or anything you&rsquo;d love arranged for your stay, just hit reply. Your message will land directly in my inbox.
+          </p>
+        </td></tr>
+
+        <!-- Secondary CTA: Welcome guide -->
+        <tr><td style="padding:0 40px 12px 40px;text-align:center;">
+          <table role="presentation" cellpadding="0" cellspacing="0" align="center">
+            <tr><td style="background:${BLUE};padding:18px 44px;">
+              <a href="${WG_URL}" style="font-family:Georgia,serif;font-style:italic;font-size:20px;color:${IVORY};text-decoration:none;letter-spacing:0.04em;">Read the welcome guide &nbsp;&rarr;</a>
+            </td></tr>
+          </table>
+        </td></tr>
+
+        <tr><td style="padding:14px 40px 0 40px;text-align:center;">
+          <p style="font-family:Georgia,serif;font-size:15px;font-style:italic;color:#7A8499;line-height:1.65;margin:0 0 22px 0;">
+            A quick read on how we work and everything else we can plan for you beyond the villa.
+          </p>
+        </td></tr>
+
+        <tr><td style="padding:8px 40px 30px 40px;">
+          <p style="font-family:Georgia,serif;font-size:16px;color:#3D4A60;line-height:1.7;margin:0 0 30px 0;">
+            I look forward to helping you plan your stay!
+          </p>
+        </td></tr>`;
+  }
 
   if (formType === 'hotel_booking') {
     // HOTEL — confirmation-focused, no Calendly CTA (hotel bookings rarely need a call)
@@ -281,9 +325,10 @@ function buildClientReceiptHTML({ formType, fields, clientName }) {
   const kicker =
     formType === 'custom_trip'  ? 'YOUR TRIP INQUIRY' :
     formType === 'cruise'       ? 'YOUR CRUISE INQUIRY' :
+    formType === 'villa'        ? 'YOUR VILLA INQUIRY' :
                                   'YOUR HOTEL INQUIRY';
   const headline =
-    formType === 'hotel_booking'
+    (formType === 'hotel_booking' || formType === 'villa')
       ? `Thank you for<br><em style="color:${BRAND_GOLD};font-style:italic;">reaching out.</em>`
       : `Let&rsquo;s plan something<br><em style="color:${BRAND_GOLD};font-style:italic;">extraordinary.</em>`;
 
@@ -312,7 +357,7 @@ function buildClientReceiptHTML({ formType, fields, clientName }) {
         </td></tr>
 
         <!-- Per-form-type body (long copy + CTA + prep list, varies by form) -->
-        ${buildReceiptBody(formType)}
+        ${buildReceiptBody(formType, fields)}
 
         <!-- Sign-off (consistent across all forms) -->
         <tr><td style="padding:0 40px 30px 40px;">

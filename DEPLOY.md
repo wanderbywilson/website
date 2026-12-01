@@ -93,6 +93,7 @@ In **Vercel Dashboard → Project → Settings → Domains**, both `wanderbywils
 | **Google Analytics 4** | wilson@wanderbywilson.com | Traffic analytics | https://analytics.google.com — Measurement ID: `G-7QN83N7QQS` (installed on all 13 pages) |
 | **Formspree (Trip inquiries)** | wilson@wanderbywilson.com | Form submissions | `xwvzanjd` — see SITE-NOTES §3 v120 |
 | **Formspree (Hotel inquiries)** | wilson@wanderbywilson.com | Form submissions | `xnjrlbkq` — see SITE-NOTES §3 v120 |
+| **Rental Escapes villa site** | wilson@wanderbywilson.com | Villa inquiries → Gmail → Apps Script → `/api/inquire-hotel` (`form_type: villa`) | see "Villa inquiries" below |
 | **Squarespace Domains** | Wilson's Squarespace login | Domain registrar | https://account.squarespace.com → Domains |
 
 ---
@@ -164,3 +165,14 @@ After every meaningful deploy, spot-check:
 3. **Vercel Dashboard → Deployments** — green checkmark on the latest deploy
 4. **GA4 Realtime report** — confirm your visit is tracked
 5. **A random old URL** like `wanderbywilson.com/blog/sugar-beach-hotel-review` should 301 to the new post URL
+
+---
+
+## Villa inquiries (Rental Escapes white-label site, added 2026-12-01)
+
+wanderbywilson.luxury-villa-rentals.com has no webhook; Rental Escapes emails each inquiry to wilson@wanderbywilson.com from reservations@rentalescapes.com, subject "New inquiry from your villa site: {Name} - property {id}".
+
+- **Relay:** `scripts/villa-inquiry-gmail.gs`, a Google Apps Script in Wilson's Google account, runs every 5 min, parses the email by row label and POSTs to `/api/inquire-hotel` with `form_type: "villa"` and header `X-Villa-Secret`. Gmail labels `villa-processed` / `villa-needs-review`. `TEST_ONLY` limits it to Wilson's own test addresses.
+- **Server:** `api/inquire-hotel.js` → `handleVillaInquiry` (no new function file: Vercel Hobby caps us at 12 and api/ is at 12). Secret check instead of the bot filter; no owner email (Wilson already gets Rental Escapes' email); guest receipt "Thank you for your inquiry!" with quote-first villa copy (`_brevo.js`, no Calendly); Asana task tagged **Villa Inquiry** (auto-created if missing) with subtasks Reply within 48 hours / Check villa availability + rates with Rental Escapes / Send villa quote. `dry_run: true` returns the rendered receipt + Asana preview without sending.
+- **Env var:** `VILLA_INQUIRY_SECRET` in Vercel (Production) and the same value in the Apps Script's Script Properties.
+- **Draft replies:** the `inquiry-draft-reply` scheduled task treats these as source 4 (quote first, no call link).
