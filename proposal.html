@@ -1001,16 +1001,25 @@
         .moment-btn .moment-sub { display: block; font-family: var(--font-sans); font-size: 12px; font-weight: 500; letter-spacing: .02em; white-space: nowrap; color: var(--gold); transition: color .2s; }
         .moment-btn:hover .moment-sub { color: rgba(255, 255, 255, 0.8); }
         @media (min-width: 641px) { .explore-panel[data-panel="moments"] .moment-btn { flex-basis: calc((100% - 24px) / 4); padding: 16px 12px 15px; } .moment-btn .moment-name { font-size: 17px; } }
-        /* Guide month bar (2026-12-08): sticky Jan-Dec strip once you scroll past the Explore buttons. */
-        .gmb { position: fixed; left: 0; right: 0; top: var(--gmb-top, 0px); z-index: 55; background: #f7f2eb; border-bottom: 1px solid rgba(195, 162, 106, 0.4); transform: translateY(-110%); opacity: 0; pointer-events: none; transition: transform .25s ease, opacity .2s ease; }
-        .gmb.is-on { transform: none; opacity: 1; pointer-events: auto; }
+        /* Guide month bar (2026-12-08): navy Jan-Dec strip docked at the bottom once you scroll past the Explore buttons.
+           Phones also get a floating "Ready to plan?" button, which replaces the per-month plan boxes and Save as PDF. */
+        .gmb { position: fixed; left: 0; right: 0; bottom: 0; z-index: 55; background: var(--ink); padding-bottom: env(safe-area-inset-bottom, 0px); transform: translateY(110%); transition: transform .28s ease; }
+        .gmb.is-on { transform: none; box-shadow: 0 -6px 22px rgba(22, 40, 61, 0.18); }
         .gmb-row { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: 0 12px; max-width: 900px; margin: 0 auto; justify-content: safe center; -webkit-overflow-scrolling: touch; }
         .gmb-row::-webkit-scrollbar { display: none; }
-        .gmb a { flex: none; padding: 12px 10px 10px; font-family: var(--font-sans); font-size: 11px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgba(30, 53, 82, 0.55); text-decoration: none; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
-        .gmb a:hover { color: var(--ink); }
-        .gmb a.is-active { color: var(--ink); border-bottom-color: var(--gold); }
-        @media print { .gmb { display: none; } }
-        .guide-explore .prop-dest[id^="dest-"] { scroll-margin-top: var(--gmb-h, 44px); }
+        .gmb a { flex: none; padding: 15px 11px 13px; font-family: var(--font-sans); font-size: 12px; font-weight: 500; letter-spacing: .16em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); text-decoration: none; border-top: 2px solid transparent; transition: color .2s, border-color .2s; }
+        .gmb a:hover { color: #fff; }
+        .gmb a.is-active { color: #fff; border-top-color: var(--gold); }
+        .gfab { display: none; }
+        @media print { .gmb, .gfab { display: none !important; } }
+        .guide-explore .prop-pdf-btn { display: none !important; }
+        .guide-explore .prop-dest[id^="dest-"] { scroll-margin-top: var(--gmb-h, 48px); }
+        .guide-explore .prop-close { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+        @media (max-width: 640px) {
+            .gfab { display: inline-flex; align-items: center; gap: 8px; position: fixed; right: 16px; bottom: calc(var(--gfab-b, 0px) + 14px + env(safe-area-inset-bottom, 0px)); z-index: 56; background: #fff; color: var(--ink); border: 1px solid var(--gold); border-radius: 999px; padding: 13px 20px; font-family: var(--font-sans); font-size: 11px; font-weight: 500; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; box-shadow: 0 6px 20px rgba(22, 40, 61, 0.22); transition: bottom .28s ease, opacity .2s ease; }
+            .gfab.is-hidden { opacity: 0; pointer-events: none; }
+            .guide-explore .pick-book { display: none; }
+        }
         /* Phones: half-height month banners (the photo carousel sits right below). */
         @media (max-width: 640px) {
             .guide-explore .prop-dest--month .prop-hotel-visual-inner { height: 34vh; min-height: 230px; }
@@ -2500,19 +2509,28 @@
                 bar.className = 'gmb'; bar.setAttribute('aria-label', 'Months');
                 bar.innerHTML = `<div class="gmb-row">${dests.map((d, i) => `<a href="#dest-${i}">${String(d.name).slice(0, 3)}</a>`).join('')}</div>`;
                 document.body.appendChild(bar);
+                const book = window.__pickBook;
+                let fab = null;
+                if (book && book.url) {
+                    fab = document.createElement('a');
+                    fab.className = 'gfab'; fab.href = book.url; fab.target = '_blank'; fab.rel = 'noopener';
+                    fab.textContent = 'Ready to plan?';
+                    document.body.appendChild(fab);
+                }
                 const links = [...bar.querySelectorAll('a')], row = bar.firstElementChild;
                 const secs = dests.map((d, i) => document.getElementById('dest-' + i));
                 const hdr = document.getElementById('siteHeader');
                 let last = -2;
                 const update = () => {
                     const top = hdr ? Math.max(0, Math.round(hdr.getBoundingClientRect().bottom)) : 0;
-                    bar.style.setProperty('--gmb-top', top + 'px');
-                    document.documentElement.style.setProperty('--gmb-h', (top + bar.offsetHeight) + 'px');
-                    const ex = document.querySelector('.explore'), close = document.querySelector('.prop-close, .guide-footnote');
+                    document.documentElement.style.setProperty('--gmb-h', top + 'px');
+                    const ex = document.querySelector('.explore'), close = document.querySelector('.prop-close');
                     const past = ex ? ex.getBoundingClientRect().bottom < top : true;
-                    const before = close ? close.getBoundingClientRect().top > window.innerHeight * 0.5 : true;
-                    bar.classList.toggle('is-on', past && before);
-                    const line = top + bar.offsetHeight + 40;
+                    const before = close ? close.getBoundingClientRect().top > window.innerHeight * 0.6 : true;
+                    const on = past && before;
+                    bar.classList.toggle('is-on', on);
+                    if (fab) { fab.style.setProperty('--gfab-b', on ? bar.offsetHeight + 'px' : '0px'); fab.classList.toggle('is-hidden', !before); }
+                    const line = top + 60;
                     let cur = -1;
                     secs.forEach((s, i) => { if (s && s.getBoundingClientRect().top <= line) cur = i; });
                     if (cur !== last) {
