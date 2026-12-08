@@ -7731,7 +7731,7 @@
                                 '<div class="pv-actions">' +
                                     '<button class="btn btn-small" data-edit="' + p.id + '" type="button">Edit</button>' +
                                     '<a class="btn btn-ghost btn-small" href="' + esc(p.url) + '?preview=1" target="_blank" rel="noopener">View</a>' +
-                                    (p.status === 'draft' ? '' : '<button class="btn btn-ghost btn-small" data-copy="' + esc(p.url) + '" type="button">Copy link</button>') +
+                                    (p.status === 'draft' ? '' : '<button class="btn btn-ghost btn-small" data-copy="' + esc(isRoundup(p) ? String(p.url).replace('/proposals/', '/guides/') : p.url) + '" type="button">Copy link</button>') +
                                     '<button class="pv-more" data-del="' + p.id + '" type="button" title="Delete this version">Delete</button>' +
                                 '</div></div>').join('') +
                             ((newest.length > shown.length || open) && newest.length > 1 && !q ? '<button class="pt-older" data-older="' + esc(key) + '" type="button">' + (open ? 'Hide older versions' : 'Show ' + (newest.length - shown.length) + ' older version' + (newest.length - shown.length > 1 ? 's' : '')) + '</button>' : '') +

@@ -68,6 +68,98 @@ function publicView(p) {
     });
 }
 
+// ── Public guide pages (2026-12-08) ──────────────────────────────────────
+// /guides/{id} rewrites to /api/proposals?guide={id}. Only lookbooks saved as
+// "Public lookbook" (audience 'public') and not drafts are served; anything else
+// is a 404, so a client proposal can never be read through this address. The page
+// is proposal.html with real head tags, the guide data preloaded, and the full
+// guide text in <main> for readers without JavaScript. The browser then draws the
+// normal page over it. /proposals/{id} is unchanged and stays noindex.
+const stripTags = s => String(s == null ? '' : s).replace(/<[^>]+>/g, '').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const attr = s => stripTags(s).replace(/"/g, '&quot;');
+let shellCache = null;
+
+async function pageShell(req) {
+    if (shellCache && Date.now() - shellCache.at < 10 * 60 * 1000) return shellCache.html;
+    const host = req.headers['x-forwarded-host'] || req.headers.host || 'www.wanderbywilson.com';
+    const proto = /^(localhost|127\.)/.test(host) ? 'http' : 'https';
+    const r = await fetch(`${proto}://${host}/proposal.html`);
+    if (!r.ok) throw new Error('proposal.html ' + r.status);
+    const html = await r.text();
+    shellCache = { at: Date.now(), html };
+    return html;
+}
+
+function guideText(P) {
+    const out = [];
+    out.push(`<header>${P.kicker ? `<p>${stripTags(P.kicker)}</p>` : ''}<h1>${stripTags(P.title)}</h1>${P.lede ? `<p>${stripTags(P.lede)}</p>` : ''}</header>`);
+    (P.destinations || []).forEach(d => {
+        const picks = (d.picks || []).filter(p => p && p.name);
+        out.push('<section>');
+        out.push(`<h2>${stripTags(d.monthLabel || d.name)}${picks.length ? ': ' + stripTags(picks[0].name) : (d.region ? ': ' + stripTags(d.region) : '')}</h2>`);
+        if (d.overview) out.push(`<p>${stripTags(d.overview)}</p>`);
+        if (d.heroImage) out.push(`<img src="${attr(d.heroImage)}" alt="${attr((d.name || '') + (d.region ? ', ' + d.region : ''))}" loading="lazy">`);
+        picks.forEach(p => {
+            if (picks.length > 1) out.push(`<h3>${stripTags(p.name)}</h3>`);
+            if (p.why) out.push(`<p>${stripTags(p.why)}</p>`);
+            if (p.month) out.push(`<p><strong>In ${stripTags(d.monthLabel || d.name)}:</strong> ${stripTags(p.month)}</p>`);
+            const todo = (p.todo || []).filter(Boolean);
+            if (todo.length) out.push(`<h4>Things to do</h4><ul>${todo.map(t => `<li>${stripTags(t)}</li>`).join('')}</ul>`);
+            const caps = p.photoCaptions || [];
+            (p.photos || []).filter(Boolean).forEach((src, i) => {
+                out.push(`<img src="${attr(src)}" alt="${attr(caps[i] || p.name)}" loading="lazy">`);
+            });
+            caps.filter(Boolean).forEach(c => out.push(`<p>${stripTags(c)}</p>`));
+        });
+        if (!picks.length && (d.highlights || []).length) out.push(`<ul>${d.highlights.map(h => `<li>${stripTags(h.title || h)}</li>`).join('')}</ul>`);
+        out.push('</section>');
+    });
+    const cta = P.closeCta && P.closeCta.url ? P.closeCta : null;
+    if (P.pickBook && P.pickBook.text) out.push(`<p>${stripTags(P.pickBook.text)}</p>`);
+    if (cta) out.push(`<p><a href="${attr(cta.url)}">${stripTags(cta.label || 'Start planning')}</a></p>`);
+    return `<div class="guide-static">${out.join('\n')}</div>`;
+}
+
+async function guidePage(req, res) {
+    const id = cleanId(String(req.query.guide || ''));
+    const notFound = () => { res.setHeader('Content-Type', 'text/html; charset=utf-8'); return res.status(404).send('<!doctype html><title>Not found</title><p>Not found. <a href="/">Wander by Wilson</a></p>'); };
+    if (!id) return notFound();
+    const doc = await blobGetJSON(`proposals/${id}.json`).catch(() => null);
+    const P = doc && doc.proposal;
+    if (!P || P.audience !== 'public' || P.mode !== 'lookbook' || (P.status || 'draft') === 'draft') return notFound();
+
+    const pub = publicView(P);
+    const url = `${SITE}/guides/${id}`;
+    const title = stripTags(P.metaTitle || P.title || 'Wander by Wilson');
+    const desc = stripTags(P.lede || P.intro || '').slice(0, 300);
+    const firstHero = ((P.destinations || []).find(d => d && d.heroImage) || {}).heroImage || ((P.hotels || [])[0] || {}).heroImage || `${SITE}/welcome-guide-images/og-card.jpg`;
+    let html = await pageShell(req);
+    const head = [
+        `<title>${title}</title>`,
+        `<meta name="description" content="${attr(desc)}">`,
+        `<link rel="canonical" href="${url}">`,
+        `<meta property="og:title" content="${attr(title)}">`,
+        `<meta property="og:description" content="${attr(desc)}">`,
+        `<meta property="og:image" content="${attr(firstHero)}">`,
+        `<meta property="og:url" content="${url}">`,
+        `<meta name="twitter:card" content="summary_large_image">`,
+        `<script>document.documentElement.classList.add('js');window.__PRELOAD=${JSON.stringify({ id, proposal: pub }).replace(/</g, '\\u003c')};</script>`,
+        `<style>html.js .guide-static{display:none}.guide-static{max-width:760px;margin:0 auto;padding:48px 24px;font-family:Georgia,serif;line-height:1.6}.guide-static img{max-width:100%;height:auto}</style>`
+    ].join('\n    ');
+    html = html
+        .replace(/<meta name="robots"[^>]*>\s*/i, '')
+        .replace(/<title>[^<]*<\/title>/i, '')
+        .replace(/<meta name="description"[^>]*>/i, '')
+        .replace(/<meta property="og:(title|description|image)"[^>]*>\s*/gi, '')
+        .replace(/<\/head>/i, `    ${head}\n</head>`)
+        .replace('<main id="proposalRoot"></main>', `<main id="proposalRoot">${guideText(pub)}</main>`);
+
+    res.setHeader('X-Robots-Tag', 'all');
+    res.setHeader('Content-Type', 'text/html; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
+    return res.status(200).send(html);
+}
+
 module.exports = async (req, res) => {
     noRobots(res);
 
@@ -85,6 +177,9 @@ module.exports = async (req, res) => {
                 res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
                 return res.status(200).send(file.buf);
             }
+            // Public guide pages (?guide=id, served at /guides/{id}): server-built HTML
+            // so ChatGPT, Google and link previews can read public roundups.
+            if (req.query && req.query.guide !== undefined) return guidePage(req, res);
             const id = cleanId((req.query && req.query.id) || '');
             if (!id) return res.status(400).json({ error: 'Missing or invalid id' });
             const doc = await blobGetJSON(`proposals/${id}.json`);
