@@ -92,7 +92,10 @@ async function pageShell(req) {
 
 function guideText(P) {
     const out = [];
-    out.push(`<header>${P.kicker ? `<p>${stripTags(P.kicker)}</p>` : ''}<h1>${stripTags(P.title)}</h1>${P.lede ? `<p>${stripTags(P.lede)}</p>` : ''}</header>`);
+    const paras = s => String(s || '').split(/\n\s*\n/).filter(Boolean).map(t => `<p>${stripTags(t)}</p>`).join('');
+    out.push(`<header>${P.kicker ? `<p>${stripTags(P.kicker)}</p>` : ''}<h1>${stripTags(P.title)}</h1>${paras(P.lede)}</header>`);
+    const ms = (P.moments || []).filter(m => m && m.title);
+    if (ms.length) out.push(`<nav><h2>${stripTags(P.momentsLabel || 'Find your safari moment')}</h2><ul>${ms.map(m => `<li>${stripTags(m.title)}: ${stripTags([m.month, m.place].filter(Boolean).join(', '))}</li>`).join('')}</ul></nav>`);
     (P.destinations || []).forEach(d => {
         const picks = (d.picks || []).filter(p => p && p.name);
         out.push('<section>');
@@ -104,7 +107,7 @@ function guideText(P) {
             if (p.why) out.push(`<p>${stripTags(p.why)}</p>`);
             if (p.month) out.push(`<p><strong>In ${stripTags(d.monthLabel || d.name)}:</strong> ${stripTags(p.month)}</p>`);
             const todo = (p.todo || []).filter(Boolean);
-            if (todo.length) out.push(`<h4>Things to do</h4><ul>${todo.map(t => `<li>${stripTags(t)}</li>`).join('')}</ul>`);
+            if (todo.length) out.push(`<h4>${stripTags(P.todoLabel || 'Things to do')}</h4><ul>${todo.map(t => `<li>${stripTags(t)}</li>`).join('')}</ul>`);
             const caps = p.photoCaptions || [];
             (p.photos || []).filter(Boolean).forEach((src, i) => {
                 out.push(`<img src="${attr(src)}" alt="${attr(caps[i] || p.name)}" loading="lazy">`);
@@ -115,7 +118,9 @@ function guideText(P) {
         out.push('</section>');
     });
     const cta = P.closeCta && P.closeCta.url ? P.closeCta : null;
-    if (P.pickBook && P.pickBook.text) out.push(`<p>${stripTags(P.pickBook.text)}</p>`);
+    if (P.footNote) out.push(`<p><small>${stripTags(P.footNote)}</small></p>`);
+    if (P.closeCustom && P.closeTitle) out.push(`<h2>${stripTags(P.closeTitle)}</h2>${paras(P.closeLede)}`);
+    else if (P.pickBook && P.pickBook.text) out.push(`<p>${stripTags(P.pickBook.text)}</p>`);
     if (cta) out.push(`<p><a href="${attr(cta.url)}">${stripTags(cta.label || 'Start planning')}</a></p>`);
     return `<div class="guide-static">${out.join('\n')}</div>`;
 }
@@ -131,7 +136,7 @@ async function guidePage(req, res) {
     const pub = publicView(P);
     const url = `${SITE}/guides/${id}`;
     const title = stripTags(P.metaTitle || P.title || 'Wander by Wilson');
-    const desc = stripTags(P.lede || P.intro || '').slice(0, 300);
+    const desc = stripTags(P.metaDescription || String(P.lede || P.intro || '').split(/\n\s*\n/)[0]).slice(0, 300);
     const firstHero = ((P.destinations || []).find(d => d && d.heroImage) || {}).heroImage || ((P.hotels || [])[0] || {}).heroImage || `${SITE}/welcome-guide-images/og-card.jpg`;
     let html = await pageShell(req);
     const head = [
@@ -164,7 +169,8 @@ module.exports = async (req, res) => {
     noRobots(res);
 
     try {
-        if (req.method === 'GET') {
+        // HEAD too for /guides/ pages, so link checkers see a 200 (2026-12-08).
+        if (req.method === 'GET' || (req.method === 'HEAD' && req.query && req.query.guide !== undefined)) {
             // Photos uploaded through the Studio's photo manager (?img=key).
             // Served from here rather than a separate function: the Hobby plan
             // allows 12 serverless functions and the repo is at that limit.

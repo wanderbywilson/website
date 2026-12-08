@@ -986,6 +986,21 @@
         /* Month roundups (CALENDAR, PROTOTYPE 2026-11-22): inside a month's section, in
            the overview column, a tabbed panel of mini destination guides, one per pick
            (Easy to reach, Exotic escape, Culture + city, Adventure). Tabs and arrows. */
+        .prop-hero-lede + .prop-hero-lede { margin-top: 14px; }
+        .prop-close-lede + .prop-close-lede { margin-top: -14px; }
+        .prop-hero-lede { text-wrap: pretty; }
+        .explore-toggle { display: flex; justify-content: center; gap: 6px; margin: 0 0 18px; }
+        .explore-tab { appearance: none; background: none; border: 0; border-bottom: 1px solid transparent; padding: 4px 10px; font-family: var(--font-sans); font-size: 11px; font-weight: 500; letter-spacing: .24em; text-transform: uppercase; color: rgba(30, 53, 82, 0.5); cursor: pointer; transition: color .2s, border-color .2s; }
+        .explore-tab:hover { color: var(--ink); }
+        .explore-tab.is-active { color: var(--gold); border-bottom-color: var(--gold); }
+        .explore-panel[hidden] { display: none; }
+        .moment-btn { flex-direction: column; gap: 4px; }
+        .moment-btn .moment-name { font-size: 16px; }
+        .moment-btn .moment-sub { font-family: var(--font-sans); font-size: 11px; letter-spacing: .06em; color: rgba(30, 53, 82, 0.6); transition: color .2s; }
+        .moment-btn:hover .moment-sub { color: rgba(255, 255, 255, 0.78); }
+        @media (max-width: 640px) { .explore .explore-panel[data-panel="moments"] { --cols: 2 !important; } }
+        .guide-footnote { padding: 36px 0 0; text-align: center; }
+        .guide-footnote p { font-family: var(--font-sans); font-size: 13px; line-height: 1.6; color: rgba(30, 53, 82, 0.6); max-width: 560px; margin: 0 auto; font-style: italic; }
         .month-jump { background: var(--ivory); padding: 0 0 56px; margin-top: -1px; }
         .month-jump-label { font-family: var(--font-sans); font-size: 11px; font-weight: 500; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); text-align: center; margin: 0 0 14px; }
         .month-jump-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; max-width: 900px; margin: 0 auto; }
@@ -1910,7 +1925,7 @@
                         <h3 class="pick-name">${p.name}</h3>
                         ${p.why ? `<p class="prop-hotel-desc pick-why">${p.why}</p>` : ''}
                         ${p.month ? `<p class="pick-month"><strong>In ${d.name}</strong>${p.month}</p>` : ''}
-                        ${fold('Things to do', todo.length ? `<div class="prop-hotel-perks prop-dest-highlights"><ul>${todo.map(x => `<li>${x}</li>`).join('')}</ul></div>` : '')}
+                        ${fold(window.__todoLabel || 'Things to do', todo.length ? `<div class="prop-hotel-perks prop-dest-highlights"><ul>${todo.map(x => `<li>${x}</li>`).join('')}</ul></div>` : '')}
                         ${fold('Average temperatures (\u00b0F)', climateHTML(p.climate, true))}
                         ${fold('Hotels we love', staysHTML(p.stays && Object.assign({}, p.stays, { label: p.stays.label || 'Hotels we love' })))}
                         ${window.__pickBook ? `<div class="pick-book"><p>${String(window.__pickBook.title || '').replace('{name}', p.name)}</p>${window.__pickBook.text ? `<small>${window.__pickBook.text}</small>` : ''}<a href="${window.__pickBook.url}" target="_blank" rel="noopener">${window.__pickBook.label}</a></div>` : `<div class="pick-book"><p>Ready to book ${p.name}?</p><small>Tell me your dates and the hotel you love, and I&rsquo;ll confirm rates and your perks.</small><a href="${(window.__pickBookUrl || 'https://www.wanderbywilson.com/inquire-hotel')}" target="_blank" rel="noopener">Submit a booking request</a></div>`}
@@ -2433,6 +2448,34 @@
                 </section>`;
             }
 
+            // Explore bar (safari guide, 2026-12-08): P.moments = [{title, month, place}] shown as
+            // buttons next to the month buttons, switched by a "By moment | By month" toggle.
+            function exploreNav(P, dests) {
+                const ms = (P.moments || []).filter(m => m && m.title);
+                const idx = (m) => Math.max(0, dests.findIndex(d => d.name === m.month));
+                const cols = (n) => n <= 6 ? n : Math.min(6, Math.ceil(n / 2));
+                return `
+                <nav class="month-jump explore" aria-label="Explore the guide">
+                    <div class="prop-container">
+                        <div class="explore-toggle" role="tablist">
+                            <button type="button" role="tab" class="explore-tab is-active" aria-selected="true" data-panel="moments">${P.momentsLabel || 'By moment'}</button>
+                            <button type="button" role="tab" class="explore-tab" aria-selected="false" data-panel="months">By month</button>
+                        </div>
+                        <div class="month-jump-row explore-panel" data-panel="moments" style="--cols:${cols(ms.length)}">${ms.map(m => `<a href="#dest-${idx(m)}" class="month-jump-btn moment-btn"><span class="moment-name">${m.title}</span><span class="moment-sub">${[m.month, m.place].filter(Boolean).join(' · ')}</span></a>`).join('')}</div>
+                        <div class="month-jump-row explore-panel" data-panel="months" hidden style="--cols:${cols(dests.length)}">${dests.map((d, i) => `<a href="#dest-${i}" class="month-jump-btn">${d.name}</a>`).join('')}</div>
+                    </div>
+                </nav>`;
+            }
+            document.addEventListener('click', (e) => {
+                const t = e.target.closest && e.target.closest('.explore-tab');
+                if (!t) return;
+                const nav = t.closest('.explore');
+                nav.querySelectorAll('.explore-tab').forEach(b => { const on = b === t; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', String(on)); });
+                nav.querySelectorAll('.explore-panel').forEach(p => { p.hidden = p.dataset.panel !== t.dataset.panel; });
+            });
+            function guideFootNote(P) {
+                return P.footNote ? `<section class="guide-footnote"><div class="prop-container"><p>${P.footNote}</p></div></section>` : '';
+            }
             function monthJump(dests) {
                 if (!dests.some(d => (d.picks || []).some(p => p && p.name))) return '';
                 return `
@@ -2458,7 +2501,7 @@
                         ${P.kicker ? `<p class="prop-hero-kicker">${P.kicker}</p>` : ''}
                         ${P.preparedFor ? `<p class="prop-hero-prepared"><span class="prop-hero-prepared-inner">Prepared for <span${E('preparedFor')}>${P.preparedFor}</span></span></p>` : ''}
                         <h1 class="prop-hero-title"${E('title')}>${P.title || ''}</h1>
-                        ${P.lede ? `<p class="prop-hero-lede"${E('lede')}>${P.lede}</p>` : ''}
+                        ${P.lede ? String(P.lede).split(/\n\s*\n/).map((t, i) => `<p class="prop-hero-lede"${i ? '' : E('lede')}>${t}</p>`).join('') : ''}
                         ${P.dates ? `<p class="prop-hero-dates"${E('dates')}>${P.dates}</p>` : ''}
                     </div>
                 </section>`;
@@ -2469,7 +2512,7 @@
                 <section class="prop-close">
                     <div class="prop-container">
                         <h2 class="prop-close-title"${E('closeTitle')}>${P.closeTitle || (((window.WBW_RULES || {}).fixed || {}).closeTitleQuote || '').replace(/\*([^*]+)\*/g, '<em>$1</em>')}</h2>
-                        ${(() => { const cl = P.closeLede || ((window.WBW_RULES || {}).fixed || {}).closeLede || ''; return cl ? `<p class="prop-close-lede"${E('closeLede')}>${cl}</p>` : ''; })()}
+                        ${(() => { const cl = P.closeLede || ((window.WBW_RULES || {}).fixed || {}).closeLede || ''; return cl ? String(cl).split(/\n\s*\n/).map((t, i) => `<p class="prop-close-lede"${i ? '' : E('closeLede')}>${t}</p>`).join('') : ''; })()}
                         ${P.closeCta && P.closeCta.url ? `<p class="prop-close-cta"><a href="${P.closeCta.url}" class="cta-primary"><span class="cta-primary-label">${P.closeCta.label || 'Begin planning'}</span></a></p>` : ''}
                         <div class="prop-close-signature">
                             <p class="prop-close-signature-name">${P.signatureName || 'Wilson'}</p>
@@ -2539,6 +2582,7 @@
             function render(P) {
                 // Optional per-page wording for the month-guide booking box (safari guide, 2026-12-07).
                 window.__pickBook = (P && P.pickBook && P.pickBook.url) ? P.pickBook : null;
+                window.__todoLabel = (P && P.todoLabel) || '';
                 applyMeta(P);
                 if (P.layout === 'pto') {
                     document.body.classList.add('is-lookbook');
@@ -2610,11 +2654,11 @@
                 // A guide on its own is just the guide: no site bar over its photo.
                 document.body.classList.toggle('is-solo-guide', solo);
                 document.getElementById('proposalRoot').innerHTML =
-                    (solo ? '' : heroSection(P) + monthJump(dests) + routeSection(P, dests)) +
+                    (solo ? '' : heroSection(P) + ((P.moments || []).length ? exploreNav(P, dests) : monthJump(dests)) + routeSection(P, dests)) +
                     body +
                     (solo ? '' : perksSection(P.perks) + changeNote + (hasHotels ? photoNote : '') +
                         // Guides with no hotels close on "where would you like to go?"
-                        closeSection((dests.length && !hasHotels && FX.closeTitleGuides)
+                        guideFootNote(P) + closeSection((dests.length && !hasHotels && FX.closeTitleGuides && !P.closeCustom)
                             ? Object.assign({}, P, { closeTitle: FX.closeTitleGuides.replace(/\*([^*]+)\*/g, '<em>$1</em>'), closeLede: FX.closeLedeGuides })
                             : P));
                 initCarousels();
