@@ -1891,13 +1891,15 @@
                         ${fold('Things to do', todo.length ? `<div class="prop-hotel-perks prop-dest-highlights"><ul>${todo.map(x => `<li>${x}</li>`).join('')}</ul></div>` : '')}
                         ${fold('Average temperatures (\u00b0F)', climateHTML(p.climate, true))}
                         ${fold('Hotels we love', staysHTML(p.stays && Object.assign({}, p.stays, { label: p.stays.label || 'Hotels we love' })))}
-                        <div class="pick-book"><p>Ready to book ${p.name}?</p><small>Tell me your dates and the hotel you love, and I&rsquo;ll confirm rates and your perks.</small><a href="${(window.__pickBookUrl || 'https://www.wanderbywilson.com/inquire-hotel')}" target="_blank" rel="noopener">Submit a booking request</a></div>
+                        ${window.__pickBook ? `<div class="pick-book"><p>${String(window.__pickBook.title || '').replace('{name}', p.name)}</p>${window.__pickBook.text ? `<small>${window.__pickBook.text}</small>` : ''}<a href="${window.__pickBook.url}" target="_blank" rel="noopener">${window.__pickBook.label}</a></div>` : `<div class="pick-book"><p>Ready to book ${p.name}?</p><small>Tell me your dates and the hotel you love, and I&rsquo;ll confirm rates and your perks.</small><a href="${(window.__pickBookUrl || 'https://www.wanderbywilson.com/inquire-hotel')}" target="_blank" rel="noopener">Submit a booking request</a></div>`}
                         ${nextP ? `<button class="pick-more" type="button" data-go="${k + 1}">Next: ${nextP.slot ? nextP.slot + ' \u00b7 ' : ''}${nextP.name} &#8594;</button>` : ''}
                     </article>`;
                 }).join('');
+                // One pick per month (safari guide, 2026-12-07): no tabs, counter or arrows.
+                if (picks.length === 1) return `<div class="pick-panel is-single"><div class="pick-rail">${slides}</div></div>`;
                 return `<div class="pick-panel">
                     <div class="pick-tabs-head">
-                        <p class="pick-tabs-label">Where I&rsquo;d go &middot; tap to explore</p>
+                        <p class="pick-tabs-label">${(window.__pickBook && window.__pickBook.tabsLabel) || 'Where I&rsquo;d go'} &middot; tap to explore</p>
                         <div class="pick-nav">
                             <button class="prop-stays-btn" data-dir="-1" type="button" aria-label="Previous destination">&#8592;</button>
                             <span class="pick-count">1 of ${picks.length}</span>
@@ -1912,6 +1914,7 @@
                 document.querySelectorAll('.pick-panel').forEach(panel => {
                     const rail = panel.querySelector('.pick-rail');
                     const n = rail.children.length;
+                    if (n < 2) return;
                     const [prev, next] = panel.querySelectorAll('.pick-nav .prop-stays-btn');
                     const count = panel.querySelector('.pick-count');
                     const tabs = [...panel.querySelectorAll('.pick-tab')];
@@ -2510,6 +2513,8 @@
             }
 
             function render(P) {
+                // Optional per-page wording for the month-guide booking box (safari guide, 2026-12-07).
+                window.__pickBook = (P && P.pickBook && P.pickBook.url) ? P.pickBook : null;
                 applyMeta(P);
                 if (P.layout === 'pto') {
                     document.body.classList.add('is-lookbook');
