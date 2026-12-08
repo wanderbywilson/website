@@ -1016,6 +1016,11 @@
             .guide-explore .prop-dest--month .prop-hotel-visual-inner { height: 34vh; min-height: 230px; }
             .guide-explore .prop-dest--month .prop-dest-overlay { padding: 60px 24px 20px; }
             .guide-explore .prop-dest--month .prop-hotel-body { padding-top: 24px; }
+            /* Month banners as dividers: even navy wash so the white text reads on any photo, text centered. */
+            .guide-explore .prop-dest--month .prop-hotel-visual-inner::after { background: linear-gradient(180deg, rgba(22,40,61,.5) 0%, rgba(22,40,61,.42) 50%, rgba(22,40,61,.55) 100%); }
+            .guide-explore .prop-dest--month .prop-dest-overlay { justify-content: center; align-items: center; text-align: center; padding: 20px 28px; }
+            .guide-explore .prop-dest--month .prop-dest-title { max-width: none; text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+            .guide-explore .prop-dest--month .prop-dest-sub { max-width: 28ch; margin: 10px auto 0; font-size: 17px; text-shadow: 0 1px 10px rgba(0,0,0,.45); }
         }
         .guide-footnote { padding: 36px 0 0; text-align: center; }
         .guide-footnote p { font-family: var(--font-sans); font-size: 13px; line-height: 1.6; color: rgba(30, 53, 82, 0.6); max-width: 560px; margin: 0 auto; font-style: italic; }
