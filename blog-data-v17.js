@@ -5,6 +5,305 @@
  * Hero images = first inline body photo (cleaner than the old Pinterest collages).
  */
 const BLOG_POSTS = {
+    '3-top-honeymoon-destinations-for-january': {
+        title: "The 8 Best Places to Travel in January 2027",
+        seoTitle: "8 Best Places to Travel in January 2027, and Where to Stay",
+        metaDescription: "Where to travel in January 2027: St. Lucia, the Maldives, Cartagena, New Zealand, Los Cabos, Thailand, Cape Town and Patagonia, and where to stay.",
+        dek: "From an easy Caribbean escape to summer in Patagonia, these are the eight places we would send you in January 2027, with the hotels we love in each.",
+        heroImage: "/property-images/sugar-beach-a-viceroy-resort/00-hero-beach.jpg",
+        date: "December 2026",
+        datePublished: "2026-12-10",
+        dateModified: "2026-12-10",
+        readTime: "12 min read",
+        tags: ["Travel Inspiration","Destination Guides","Honeymoon Inspiration"],
+        location: "Worldwide",
+        tripTypes: ["Travel Inspiration","Travel Guide","Honeymoon"],
+        bodyHtml: `
+<p><em>Last updated: 10 December 2026</em></p>
+
+<p>Wondering where to travel in January? It is one of the most rewarding months of the year to go, as long as you know where to point the compass. The Caribbean and Mexico are in their dry, sunny season, which makes them the easiest warm places to go in January from the US. The Indian Ocean is calm and clear. And the whole Southern Hemisphere, from New Zealand to Patagonia to the Cape, is deep into summer, with long days made for hiking, wine country and time outdoors.</p>
+
+<p>We have rounded up the eight places we would send you in January 2027, balanced so there is something for every kind of trip: a short flight from home, a far-flung island, a city break with great food, and a real adventure. Each one comes with the hotels we love there, most of them partners where we can add our preferred-partner perks when you book with us.</p>
+
+<ul>
+<li><p><strong>Easy to reach:</strong> <a href="#st-lucia">St. Lucia</a>, <a href="#los-cabos">Los Cabos</a></p></li>
+<li><p><strong>Exotic:</strong> <a href="#maldives">The Maldives</a>, <a href="#thailand">Thailand</a></p></li>
+<li><p><strong>Culture and city:</strong> <a href="#cartagena">Cartagena</a>, <a href="#cape-town">Cape Town and the Winelands</a></p></li>
+<li><p><strong>Adventure:</strong> <a href="#new-zealand">New Zealand</a>, <a href="#patagonia">Patagonia</a></p></li>
+</ul>
+
+<h2 id="st-lucia">1. St. Lucia</h2>
+
+<figure><img src="/property-images/sugar-beach-a-viceroy-resort/00-hero-beach.jpg" alt="The beach at Sugar Beach, A Viceroy Resort, set between the Pitons in St. Lucia" loading="lazy"></figure>
+
+<p><strong>Best for:</strong> couples, honeymooners, and anyone who wants a romantic island without a long-haul flight.</p>
+
+<h3>Why go in January</h3>
+
+<p>January sits in the heart of St. Lucia's dry season: warm days, cooling trade winds and clear views of the Pitons. It is also one of the easiest luxury escapes from the US, with nonstop flights from several East Coast and Southern hubs. You can leave a winter morning behind and be in a plunge pool by the afternoon.</p>
+
+<h3>What to do</h3>
+
+<ul>
+<li><p>Hike Gros Piton with a private guide, then cool off back at your hotel.</p></li>
+<li><p>Sail the west coast to secluded coves for snorkeling.</p></li>
+<li><p>Soak in the mineral springs near Soufrière and walk through the botanical gardens to Diamond Falls.</p></li>
+</ul>
+
+<h3>Where to stay</h3>
+
+<ul>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6164533/jade-mountain" target="_blank" rel="noopener noreferrer"><strong>Jade Mountain</strong></a>: The icon of the island. Open-walled sanctuaries with private infinity pools that frame both Pitons. One of the most romantic stays in the Caribbean.</p></li>
+<li><p><a href="/hotels/sugar-beach-a-viceroy-resort"><strong>Sugar Beach, A Viceroy Resort</strong></a>: Set right between the Pitons on a white-sand beach, with villas and cottages tucked into the hillside. Our full <a href="/post/sugar-beach-hotel-review">Sugar Beach review</a> covers which room to book.</p></li>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6163978/ladera-resort" target="_blank" rel="noopener noreferrer"><strong>Ladera Resort</strong></a>: Perched on a ridge within the Pitons UNESCO World Heritage Site, with open-wall suites and private plunge pools facing the peaks.</p></li>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6163943/cap-maison-resort-spa" target="_blank" rel="noopener noreferrer"><strong>Cap Maison</strong></a>: A boutique, villa-style hideaway on the island's quieter north end, with a cliffside setting and a small beach cove below. Excellent value for St. Lucia.</p></li>
+</ul>
+
+<figure><img src="/blog-images/3-top-honeymoon-destinations-for-january/cap-maison-beach.png" alt="Secluded white sand beach with turquoise water and palm-shaded sun loungers at Cap Maison, St. Lucia" loading="lazy"></figure>
+
+<h2 id="maldives">2. The Maldives</h2>
+
+<figure><img src="/blog-images/3-top-honeymoon-destinations-for-january/joali-maldives-water-villa-pool.jpg" alt="Water villa with a long private pool over the turquoise lagoon at JOALI Maldives" loading="lazy"></figure>
+
+<p><strong>Best for:</strong> honeymoons, milestone trips, and travelers who want total privacy and the clearest water on earth.</p>
+
+<h3>Why go in January</h3>
+
+<p>January is prime dry season in the Maldives, which runs from about December through April. Expect sunshine, low humidity and calm, glassy lagoons, the conditions that make snorkeling, diving and overwater villas so spectacular. It is the long-haul trip of the list, so we suggest at least seven nights to make the journey worth it.</p>
+
+<h3>What to do</h3>
+
+<ul>
+<li><p>Snorkel the house reef straight from your villa steps.</p></li>
+<li><p>Book a private sandbank picnic or a sunset dhoni cruise.</p></li>
+<li><p>Dive with manta rays and reef sharks with the resort's dive team.</p></li>
+</ul>
+
+<h3>Where to stay</h3>
+
+<ul>
+<li><p><strong>Soneva Secret</strong>: One of the most private resorts in the Maldives, with just 14 villas in a remote northern atoll. A true once-in-a-lifetime stay.</p></li>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/16023855/joali-maldives" target="_blank" rel="noopener noreferrer"><strong>JOALI Maldives</strong></a>: An art-filled island in Raa Atoll with design-forward beach and overwater villas and a playful, glamorous feel.</p></li>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6163651/gili-lankanfushi-maldives" target="_blank" rel="noopener noreferrer"><strong>Gili Lankanfushi</strong></a>: Barefoot luxury about 20 minutes by speedboat from Malé, so there is no seaplane needed. All 45 villas sit over the water.</p></li>
+<li><p><strong>Hurawalhi Island Resort</strong>: An adults-only island in Lhaviyani Atoll, known for its undersea restaurant. A beautiful way to do the Maldives at a gentler price point.</p></li>
+</ul>
+
+<h2 id="cartagena">3. Cartagena</h2>
+
+<figure><img src="/blog-images/3-top-honeymoon-destinations-for-january/cartagena-old-city-palenqueras.jpg" alt="Palenqueras in bright dresses on a colorful colonial street in Cartagena's walled old city" loading="lazy"></figure>
+
+<p><strong>Best for:</strong> a long weekend, food lovers, and friends' trips or couples who want color, culture and nightlife.</p>
+
+<h3>Why go in January</h3>
+
+<p>January is dry season on Colombia's Caribbean coast, with sunny days and an evening breeze that makes rooftop dinners a pleasure. Cartagena is a short, direct flight from several US cities, which makes it one of the best long-weekend escapes of the winter.</p>
+
+<h3>What to do</h3>
+
+<ul>
+<li><p>Walk the colorful streets of the Walled City and Getsemaní with a private guide in the cooler morning hours.</p></li>
+<li><p>Take a private boat to the Rosario Islands for a day of swimming and lunch on the water.</p></li>
+<li><p>Book a different restaurant every night, then end each one on a rooftop.</p></li>
+</ul>
+
+<h3>Where to stay</h3>
+
+<ul>
+<li><p><strong>Four Seasons Hotel Cartagena</strong>: The city's newest luxury address, steps from the Walled City, with two rooftop pools, a spa and a strong lineup of restaurants and bars.</p></li>
+<li><p><strong>Casa Carolina</strong>: A small boutique hotel with the intimate, colonial-house feel that makes Cartagena special.</p></li>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6164126/sofitel-legend-santa-clara-cartagena" target="_blank" rel="noopener noreferrer"><strong>Sofitel Legend Santa Clara</strong></a>: A former 17th-century convent inside the Walled City, with cloistered courtyards and a pool surrounded by tropical gardens. Exceptional value.</p></li>
+</ul>
+
+<h2 id="new-zealand">4. New Zealand</h2>
+
+<figure><img src="/blog-images/3-top-honeymoon-destinations-for-january/milford-sound-mitre-peak.jpg" alt="Mitre Peak reflected in the still water of Milford Sound, New Zealand, on a clear summer day" loading="lazy"></figure>
+
+<p><strong>Best for:</strong> active couples, wine lovers, and anyone who wants adventure with a beautiful lodge at the end of the day.</p>
+
+<h3>Why go in January</h3>
+
+<p>January is high summer in New Zealand. The days are long and warm, the lakes are at their most inviting, and the hiking trails and vineyards are in full swing. Nonstop flights to Auckland from the West Coast, Houston and New York make the journey simpler than most people expect, and we pair the North and South Islands with short domestic flights.</p>
+
+<h3>What to do</h3>
+
+<ul>
+<li><p>Fly by helicopter over the Southern Alps and land on a glacier or a remote mountaintop.</p></li>
+<li><p>Taste Pinot Noir in Central Otago and Sauvignon Blanc in Marlborough.</p></li>
+<li><p>Walk a section of a Great Walk, or cruise Milford Sound on a clear summer day.</p></li>
+</ul>
+
+<h3>Where to stay</h3>
+
+<ul>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6164303/huka-lodge" target="_blank" rel="noopener noreferrer"><strong>Huka Lodge</strong></a>: New Zealand's classic luxury lodge, set on the banks of the Waikato River near Lake Taupō.</p></li>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6655830/rosewood-matakauri" target="_blank" rel="noopener noreferrer"><strong>Rosewood Matakauri</strong></a>: An intimate lodge on the shores of Lake Wakatipu, just outside Queenstown, with views across to the Remarkables.</p></li>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6163743/eichardts-private-hotel" target="_blank" rel="noopener noreferrer"><strong>Eichardt's Private Hotel</strong></a>: A boutique hotel on the Queenstown waterfront, ideal if you want to walk to dinner and still wake up to lake views.</p></li>
+<li><p><strong>The Lindis</strong>: A remote, architect-designed lodge in the Ahuriri Valley, about two and a half hours from Queenstown. The bucket-list stay for travelers who want true wilderness.</p></li>
+<li><p><strong>The Kinloch Manor &amp; Villas</strong>: A refined base on Lake Taupō, a great value pairing for golfers and anyone exploring the North Island.</p></li>
+</ul>
+
+<h2 id="los-cabos">5. Los Cabos</h2>
+
+<figure><img src="/property-images/las-ventanas-al-paraiso-a-rosewood-resort/00-hero-infinity-pool-sunrise.jpg" alt="Infinity pool at Las Ventanas al Paraíso, A Rosewood Resort, looking out to the Sea of Cortez in Los Cabos" loading="lazy"></figure>
+
+<p><strong>Best for:</strong> an easy, sunny week from the US, families, and couples who want great service without a long flight.</p>
+
+<h3>Why go in January</h3>
+
+<p>Los Cabos is reliably dry and sunny in January, and it is a short, direct flight from much of the US, often with little or no time difference for West Coast travelers. January is also whale season, when humpback whales pass close to shore. You can often spot them from your terrace.</p>
+
+<h3>What to do</h3>
+
+<ul>
+<li><p>Charter a private yacht to El Arco and watch for whales along the way.</p></li>
+<li><p>Spend a day in the art galleries and restaurants of San José del Cabo, or drive up to Todos Santos.</p></li>
+<li><p>Play one of the region's oceanfront golf courses.</p></li>
+</ul>
+
+<h3>Where to stay</h3>
+
+<ul>
+<li><p><a href="/hotels/las-ventanas-al-paraiso-a-rosewood-resort"><strong>Las Ventanas al Paraíso, A Rosewood Resort</strong></a>: Our favorite in Los Cabos for its service and its ocean-view suites, many with private plunge pools.</p></li>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6164352/oneonly-palmilla" target="_blank" rel="noopener noreferrer"><strong>One&amp;Only Palmilla</strong></a>: A Los Cabos classic with butler service, a Michelin-starred restaurant and easy access to a swimmable beach.</p></li>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6775554/esperanza-auberge-collection" target="_blank" rel="noopener noreferrer"><strong>Esperanza, Auberge Collection</strong></a>: Set on a private beach between two bluffs, with casitas, villas and one of the best spas in Cabo.</p></li>
+<li><p><a href="/hotels/four-seasons-resort-cabo-del-sol"><strong>Four Seasons Resort Cabo del Sol</strong></a>: A newer resort on a stretch of coast near Cabo San Lucas, with relaxed Four Seasons service and plenty for families.</p></li>
+</ul>
+
+<figure><img src="/property-images/four-seasons-resort-cabo-del-sol/01-pool.jpg" alt="Palm-lined pool at Four Seasons Resort Cabo del Sol overlooking the Pacific in Los Cabos" loading="lazy"></figure>
+
+<p>Planning a longer stay? Our <a href="/post/the-ultimate-cabo-san-lucas-travel-guide">Cabo San Lucas travel guide</a> covers dining, experiences and more hotels.</p>
+
+<h2 id="thailand">6. Thailand</h2>
+
+<figure><img src="/blog-images/3-top-honeymoon-destinations-for-february/six-senses-yao-noi-resort-aerial.png" alt="Aerial view of Six Senses Yao Noi villas in tropical forest above Phang Nga Bay, Thailand" loading="lazy"></figure>
+
+<p><strong>Best for:</strong> travelers who want beaches and culture in one trip, honeymooners, and families with older kids.</p>
+
+<h3>Why go in January</h3>
+
+<p>January falls in Thailand's cool, dry season. On the Andaman coast around Phuket and Phang Nga Bay, the seas are calm and the skies are clear, while the north is fresh and comfortable for exploring temples and hill country. It is the ideal month to pair a few days of culture with a week on the beach.</p>
+
+<h3>What to do</h3>
+
+<ul>
+<li><p>Cruise Phang Nga Bay's limestone islands on a private longtail or yacht.</p></li>
+<li><p>Explore the temples and hill country of the Golden Triangle in the north.</p></li>
+<li><p>Start or finish with a few nights in Bangkok for the food scene.</p></li>
+</ul>
+
+<h3>Where to stay</h3>
+
+<ul>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6163767/amanpuri" target="_blank" rel="noopener noreferrer"><strong>Amanpuri</strong></a>: Aman's first resort, on a coconut-palm headland on Phuket's west coast, with thatched pavilions and a quiet, timeless feel.</p></li>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/15622011/rosewood-phuket" target="_blank" rel="noopener noreferrer"><strong>Rosewood Phuket</strong></a>: Beachfront pavilions on Emerald Bay with a strong focus on wellness, and an easy base for exploring the island.</p></li>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6163897/six-senses-yao-noi" target="_blank" rel="noopener noreferrer"><strong>Six Senses Yao Noi</strong></a>: Hilltop pool villas on an island in Phang Nga Bay, with some of the most dramatic views in Thailand.</p></li>
+<li><p><strong>Four Seasons Tented Camp Golden Triangle</strong>: An all-inclusive tented camp in the jungle where Thailand, Laos and Myanmar meet. The perfect contrast to a beach stay.</p></li>
+</ul>
+
+<figure><img src="/blog-images/3-top-honeymoon-destinations-for-february/golden-triangle-where-thailand-meets-laos-and-myanmar.png" alt="Morning mist over the Golden Triangle, where Thailand, Laos and Myanmar meet" loading="lazy"></figure>
+
+<p>For more on where to stay, see our guide to the <a href="/post/luxury-escapes-in-thailand-discover-the-top-hotels-and-resorts-for-an-unforgettable-experience">top luxury resorts in Thailand</a>.</p>
+
+<h2 id="cape-town">7. Cape Town and the Winelands</h2>
+
+<figure><img src="/itinerary-images/safari-and-beach/property-01-ellerman-house.jpg" alt="Ellerman House above Bantry Bay, Cape Town, with the Atlantic Ocean and mountains beyond" loading="lazy"></figure>
+
+<p><strong>Best for:</strong> food and wine lovers, design lovers, and travelers adding a safari to a city stay.</p>
+
+<h3>Why go in January</h3>
+
+<p>January is summer in Cape Town: long, sunny days, beach afternoons on the Atlantic Seaboard and the Winelands at their most lush. It is also an easy pairing with a safari. In the Greater Kruger it is green season, when the bush is lush and full of young animals, and our partner lodges like <a href="/hotels/royal-malewane">Royal Malewane</a> are a short flight away.</p>
+
+<h3>What to do</h3>
+
+<ul>
+<li><p>Ride the cableway or hike up Table Mountain on a clear morning.</p></li>
+<li><p>Drive the Cape Peninsula to Cape Point and the penguins at Boulders Beach.</p></li>
+<li><p>Spend a day or two tasting your way through Franschhoek and Stellenbosch.</p></li>
+</ul>
+
+<h3>Where to stay</h3>
+
+<ul>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6164228/ellerman-house" target="_blank" rel="noopener noreferrer"><strong>Ellerman House</strong></a>: A grand, intimate house above Bantry Bay with ocean views, an important South African art collection and an exceptional wine gallery.</p></li>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/15499149/the-silo-hotel" target="_blank" rel="noopener noreferrer"><strong>The Silo Hotel</strong></a>: A landmark conversion of a historic grain silo at the V&amp;A Waterfront, above the Zeitz Museum of Contemporary Art Africa, with jewel-like windows and sweeping views.</p></li>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6164195/la-residence" target="_blank" rel="noopener noreferrer"><strong>La Residence</strong></a>: A small, romantic estate in the Franschhoek Valley, the ideal way to add a few days in the Winelands.</p></li>
+</ul>
+
+<h2 id="patagonia">8. Patagonia</h2>
+
+<figure><img src="/property-images/awasi-patagonia/02-torres-del-paine.webp" alt="The granite towers of Torres del Paine National Park in Chilean Patagonia" loading="lazy"></figure>
+
+<p><strong>Best for:</strong> hikers, photographers, and travelers who want a true wilderness adventure with every comfort.</p>
+
+<h3>Why go in January</h3>
+
+<p>January is the height of summer in Chilean Patagonia, with the longest daylight hours of the year for hiking, horseback riding and wildlife. Torres del Paine is at its most accessible, and the best lodges include guided excursions every day, so all you have to decide is how active you want to be.</p>
+
+<h3>What to do</h3>
+
+<ul>
+<li><p>Hike to the base of the Torres or walk sections of the W Trek with a private guide.</p></li>
+<li><p>Go puma tracking with expert trackers.</p></li>
+<li><p>Ride with local gauchos across the estancias of the steppe.</p></li>
+</ul>
+
+<h3>Where to stay</h3>
+
+<ul>
+<li><p><a href="/hotels/awasi-patagonia"><strong>Awasi Patagonia</strong></a>: Private villas facing the Torres del Paine massif, each paired with its own guide and vehicle so every day is planned around you. All-inclusive.</p></li>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/13111656/tierra-patagonia" target="_blank" rel="noopener noreferrer"><strong>Tierra Patagonia</strong></a>: A sculptural, low-slung lodge above Lake Sarmiento with a spa, indoor pool and views of the Paine Massif. All-inclusive.</p></li>
+<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6163774/explora-torres-del-paine" target="_blank" rel="noopener noreferrer"><strong>Explora Torres del Paine</strong></a>: The original Patagonia adventure lodge, on the shores of Lake Pehoé, with a large menu of guided explorations. All-inclusive.</p></li>
+</ul>
+
+<figure><img src="/blog-images/3-top-honeymoon-destinations-for-february/tierra-patagonia-outdoor-jacuzzi.png" alt="Outdoor hot tub at Tierra Patagonia with Torres del Paine mountain views, Chile" loading="lazy"></figure>
+
+<p>Patagonia is just as good in February. See our picks for <a href="/post/3-top-honeymoon-destinations-for-february">February</a> for more ideas.</p>
+
+<h2>Preferred-Partner Perks We Arrange</h2>
+
+<p>Most of the hotels in this guide are partners through our Virtuoso and preferred-partner programs. When you book with us, eligible stays typically include perks such as:</p>
+
+<ul>
+<li><p><strong>Daily breakfast</strong> for two</p></li>
+<li><p><strong>A hotel or resort credit</strong>, often $100, for dining or the spa</p></li>
+<li><p><strong>A room upgrade on arrival</strong>, when available</p></li>
+<li><p><strong>Early check-in and late check-out</strong>, when available</p></li>
+</ul>
+
+<p>Perks vary by hotel and are confirmed at booking. Rates are the same as the hotel's own website rate, with the perks added on top.</p>
+
+<h2>Frequently Asked Questions</h2>
+
+<h3>Where is the best place to travel in January?</h3>
+
+<p>It depends on the trip you want. For an easy, warm escape from the US, St. Lucia and Los Cabos. For a once-in-a-lifetime beach, the Maldives. For culture and food, Cartagena or Cape Town. For adventure in summer weather, New Zealand or Patagonia. Thailand gives you beaches and culture in one trip.</p>
+
+<h3>Where is warm in January that is easy to reach from the US?</h3>
+
+<p>St. Lucia, Los Cabos and Cartagena are all in their dry, sunny season in January and are a direct flight from several US cities. Cabo is the easiest for the West Coast; St. Lucia and Cartagena are a short hop from the East Coast and the South.</p>
+
+<h3>Is January a good month for a honeymoon?</h3>
+
+<p>Yes. January is one of the strongest honeymoon months of the year. The Maldives and St. Lucia are in peak beach season, and New Zealand and Patagonia are in summer for couples who want adventure. Our guide to the <a href="/post/25-of-the-best-honeymoon-destinations-around-the-world">best honeymoon destinations around the world</a> has more ideas.</p>
+
+<h3>How far in advance should I book a January trip?</h3>
+
+<p>For January 2027, as soon as you can. The weeks around New Year fill first, and mid to late January usually has more choice. For the Maldives, New Zealand and Patagonia, where the best lodges are small, we recommend booking six to nine months ahead for the following January.</p>
+
+<h3>How do you get to the Maldives from the US?</h3>
+
+<p>There are no nonstop flights from the US. Most travelers connect through Dubai, Doha or Istanbul, and the total journey is usually around 18 to 22 hours depending on your departure city. Resorts are then reached by speedboat or seaplane from Malé, which we arrange with your stay.</p>
+
+<h3>Is January summer in New Zealand, Patagonia and Cape Town?</h3>
+
+<p>Yes. All three are in the Southern Hemisphere, so January is peak summer, with long days and the best conditions for hiking, wine country and time outdoors.</p>
+
+<h2>Start Planning Your January Trip</h2>
+
+<p>Whether you are dreaming of a long weekend in Cartagena or three weeks across New Zealand, we would love to help you plan it, with the right hotel, the right room and our perks where they apply. <a href="/inquire-trip">Tell us about your trip</a> and we will be in touch.</p>
+`
+    },
     'rosewood-beyond': {
         title: "Rosewood Beyond 2026: How to Book Rosewood's 30% Off Sale, and Which Hotels to Pick",
         seoTitle: "Rosewood Beyond 2026: How to Book 30% Off Rosewood",
@@ -1316,305 +1615,6 @@ const BLOG_POSTS = {
     </li>
   
 </ul>
-`
-    },
-    '3-top-honeymoon-destinations-for-january': {
-        title: "The 8 Best Places to Travel in January 2027",
-        seoTitle: "8 Best Places to Travel in January 2027, and Where to Stay",
-        metaDescription: "Where to travel in January 2027: St. Lucia, the Maldives, Cartagena, New Zealand, Los Cabos, Thailand, Cape Town and Patagonia, and where to stay.",
-        dek: "From an easy Caribbean escape to summer in Patagonia, these are the eight places we would send you in January 2027, with the hotels we love in each.",
-        heroImage: "/property-images/sugar-beach-a-viceroy-resort/00-hero-beach.jpg",
-        date: "December 2026",
-        datePublished: "2026-12-10",
-        dateModified: "2026-12-10",
-        readTime: "12 min read",
-        tags: ["Travel Inspiration","Destination Guides","Honeymoon Inspiration"],
-        location: "Worldwide",
-        tripTypes: ["Travel Inspiration","Travel Guide","Honeymoon"],
-        bodyHtml: `
-<p><em>Last updated: 10 December 2026</em></p>
-
-<p>Wondering where to travel in January? It is one of the most rewarding months of the year to go, as long as you know where to point the compass. The Caribbean and Mexico are in their dry, sunny season, which makes them the easiest warm places to go in January from the US. The Indian Ocean is calm and clear. And the whole Southern Hemisphere, from New Zealand to Patagonia to the Cape, is deep into summer, with long days made for hiking, wine country and time outdoors.</p>
-
-<p>We have rounded up the eight places we would send you in January 2027, balanced so there is something for every kind of trip: a short flight from home, a far-flung island, a city break with great food, and a real adventure. Each one comes with the hotels we love there, most of them partners where we can add our preferred-partner perks when you book with us.</p>
-
-<ul>
-<li><p><strong>Easy to reach:</strong> <a href="#st-lucia">St. Lucia</a>, <a href="#los-cabos">Los Cabos</a></p></li>
-<li><p><strong>Exotic:</strong> <a href="#maldives">The Maldives</a>, <a href="#thailand">Thailand</a></p></li>
-<li><p><strong>Culture and city:</strong> <a href="#cartagena">Cartagena</a>, <a href="#cape-town">Cape Town and the Winelands</a></p></li>
-<li><p><strong>Adventure:</strong> <a href="#new-zealand">New Zealand</a>, <a href="#patagonia">Patagonia</a></p></li>
-</ul>
-
-<h2 id="st-lucia">1. St. Lucia</h2>
-
-<figure><img src="/property-images/sugar-beach-a-viceroy-resort/00-hero-beach.jpg" alt="The beach at Sugar Beach, A Viceroy Resort, set between the Pitons in St. Lucia" loading="lazy"></figure>
-
-<p><strong>Best for:</strong> couples, honeymooners, and anyone who wants a romantic island without a long-haul flight.</p>
-
-<h3>Why go in January</h3>
-
-<p>January sits in the heart of St. Lucia's dry season: warm days, cooling trade winds and clear views of the Pitons. It is also one of the easiest luxury escapes from the US, with nonstop flights from several East Coast and Southern hubs. You can leave a winter morning behind and be in a plunge pool by the afternoon.</p>
-
-<h3>What to do</h3>
-
-<ul>
-<li><p>Hike Gros Piton with a private guide, then cool off back at your hotel.</p></li>
-<li><p>Sail the west coast to secluded coves for snorkeling.</p></li>
-<li><p>Soak in the mineral springs near Soufrière and walk through the botanical gardens to Diamond Falls.</p></li>
-</ul>
-
-<h3>Where to stay</h3>
-
-<ul>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6164533/jade-mountain" target="_blank" rel="noopener noreferrer"><strong>Jade Mountain</strong></a>: The icon of the island. Open-walled sanctuaries with private infinity pools that frame both Pitons. One of the most romantic stays in the Caribbean.</p></li>
-<li><p><a href="/hotels/sugar-beach-a-viceroy-resort"><strong>Sugar Beach, A Viceroy Resort</strong></a>: Set right between the Pitons on a white-sand beach, with villas and cottages tucked into the hillside. Our full <a href="/post/sugar-beach-hotel-review">Sugar Beach review</a> covers which room to book.</p></li>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6163978/ladera-resort" target="_blank" rel="noopener noreferrer"><strong>Ladera Resort</strong></a>: Perched on a ridge within the Pitons UNESCO World Heritage Site, with open-wall suites and private plunge pools facing the peaks.</p></li>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6163943/cap-maison-resort-spa" target="_blank" rel="noopener noreferrer"><strong>Cap Maison</strong></a>: A boutique, villa-style hideaway on the island's quieter north end, with a cliffside setting and a small beach cove below. Excellent value for St. Lucia.</p></li>
-</ul>
-
-<figure><img src="/blog-images/3-top-honeymoon-destinations-for-january/cap-maison-beach.png" alt="Secluded white sand beach with turquoise water and palm-shaded sun loungers at Cap Maison, St. Lucia" loading="lazy"></figure>
-
-<h2 id="maldives">2. The Maldives</h2>
-
-<figure><img src="/blog-images/3-top-honeymoon-destinations-for-january/joali-maldives-water-villa-pool.jpg" alt="Water villa with a long private pool over the turquoise lagoon at JOALI Maldives" loading="lazy"></figure>
-
-<p><strong>Best for:</strong> honeymoons, milestone trips, and travelers who want total privacy and the clearest water on earth.</p>
-
-<h3>Why go in January</h3>
-
-<p>January is prime dry season in the Maldives, which runs from about December through April. Expect sunshine, low humidity and calm, glassy lagoons, the conditions that make snorkeling, diving and overwater villas so spectacular. It is the long-haul trip of the list, so we suggest at least seven nights to make the journey worth it.</p>
-
-<h3>What to do</h3>
-
-<ul>
-<li><p>Snorkel the house reef straight from your villa steps.</p></li>
-<li><p>Book a private sandbank picnic or a sunset dhoni cruise.</p></li>
-<li><p>Dive with manta rays and reef sharks with the resort's dive team.</p></li>
-</ul>
-
-<h3>Where to stay</h3>
-
-<ul>
-<li><p><strong>Soneva Secret</strong>: One of the most private resorts in the Maldives, with just 14 villas in a remote northern atoll. A true once-in-a-lifetime stay.</p></li>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/16023855/joali-maldives" target="_blank" rel="noopener noreferrer"><strong>JOALI Maldives</strong></a>: An art-filled island in Raa Atoll with design-forward beach and overwater villas and a playful, glamorous feel.</p></li>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6163651/gili-lankanfushi-maldives" target="_blank" rel="noopener noreferrer"><strong>Gili Lankanfushi</strong></a>: Barefoot luxury about 20 minutes by speedboat from Malé, so there is no seaplane needed. All 45 villas sit over the water.</p></li>
-<li><p><strong>Hurawalhi Island Resort</strong>: An adults-only island in Lhaviyani Atoll, known for its undersea restaurant. A beautiful way to do the Maldives at a gentler price point.</p></li>
-</ul>
-
-<h2 id="cartagena">3. Cartagena</h2>
-
-<figure><img src="/blog-images/3-top-honeymoon-destinations-for-january/cartagena-old-city-palenqueras.jpg" alt="Palenqueras in bright dresses on a colorful colonial street in Cartagena's walled old city" loading="lazy"></figure>
-
-<p><strong>Best for:</strong> a long weekend, food lovers, and friends' trips or couples who want color, culture and nightlife.</p>
-
-<h3>Why go in January</h3>
-
-<p>January is dry season on Colombia's Caribbean coast, with sunny days and an evening breeze that makes rooftop dinners a pleasure. Cartagena is a short, direct flight from several US cities, which makes it one of the best long-weekend escapes of the winter.</p>
-
-<h3>What to do</h3>
-
-<ul>
-<li><p>Walk the colorful streets of the Walled City and Getsemaní with a private guide in the cooler morning hours.</p></li>
-<li><p>Take a private boat to the Rosario Islands for a day of swimming and lunch on the water.</p></li>
-<li><p>Book a different restaurant every night, then end each one on a rooftop.</p></li>
-</ul>
-
-<h3>Where to stay</h3>
-
-<ul>
-<li><p><strong>Four Seasons Hotel Cartagena</strong>: The city's newest luxury address, steps from the Walled City, with two rooftop pools, a spa and a strong lineup of restaurants and bars.</p></li>
-<li><p><strong>Casa Carolina</strong>: A small boutique hotel with the intimate, colonial-house feel that makes Cartagena special.</p></li>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6164126/sofitel-legend-santa-clara-cartagena" target="_blank" rel="noopener noreferrer"><strong>Sofitel Legend Santa Clara</strong></a>: A former 17th-century convent inside the Walled City, with cloistered courtyards and a pool surrounded by tropical gardens. Exceptional value.</p></li>
-</ul>
-
-<h2 id="new-zealand">4. New Zealand</h2>
-
-<figure><img src="/blog-images/3-top-honeymoon-destinations-for-january/milford-sound-mitre-peak.jpg" alt="Mitre Peak reflected in the still water of Milford Sound, New Zealand, on a clear summer day" loading="lazy"></figure>
-
-<p><strong>Best for:</strong> active couples, wine lovers, and anyone who wants adventure with a beautiful lodge at the end of the day.</p>
-
-<h3>Why go in January</h3>
-
-<p>January is high summer in New Zealand. The days are long and warm, the lakes are at their most inviting, and the hiking trails and vineyards are in full swing. Nonstop flights to Auckland from the West Coast, Houston and New York make the journey simpler than most people expect, and we pair the North and South Islands with short domestic flights.</p>
-
-<h3>What to do</h3>
-
-<ul>
-<li><p>Fly by helicopter over the Southern Alps and land on a glacier or a remote mountaintop.</p></li>
-<li><p>Taste Pinot Noir in Central Otago and Sauvignon Blanc in Marlborough.</p></li>
-<li><p>Walk a section of a Great Walk, or cruise Milford Sound on a clear summer day.</p></li>
-</ul>
-
-<h3>Where to stay</h3>
-
-<ul>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6164303/huka-lodge" target="_blank" rel="noopener noreferrer"><strong>Huka Lodge</strong></a>: New Zealand's classic luxury lodge, set on the banks of the Waikato River near Lake Taupō.</p></li>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6655830/rosewood-matakauri" target="_blank" rel="noopener noreferrer"><strong>Rosewood Matakauri</strong></a>: An intimate lodge on the shores of Lake Wakatipu, just outside Queenstown, with views across to the Remarkables.</p></li>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6163743/eichardts-private-hotel" target="_blank" rel="noopener noreferrer"><strong>Eichardt's Private Hotel</strong></a>: A boutique hotel on the Queenstown waterfront, ideal if you want to walk to dinner and still wake up to lake views.</p></li>
-<li><p><strong>The Lindis</strong>: A remote, architect-designed lodge in the Ahuriri Valley, about two and a half hours from Queenstown. The bucket-list stay for travelers who want true wilderness.</p></li>
-<li><p><strong>The Kinloch Manor &amp; Villas</strong>: A refined base on Lake Taupō, a great value pairing for golfers and anyone exploring the North Island.</p></li>
-</ul>
-
-<h2 id="los-cabos">5. Los Cabos</h2>
-
-<figure><img src="/property-images/las-ventanas-al-paraiso-a-rosewood-resort/00-hero-infinity-pool-sunrise.jpg" alt="Infinity pool at Las Ventanas al Paraíso, A Rosewood Resort, looking out to the Sea of Cortez in Los Cabos" loading="lazy"></figure>
-
-<p><strong>Best for:</strong> an easy, sunny week from the US, families, and couples who want great service without a long flight.</p>
-
-<h3>Why go in January</h3>
-
-<p>Los Cabos is reliably dry and sunny in January, and it is a short, direct flight from much of the US, often with little or no time difference for West Coast travelers. January is also whale season, when humpback whales pass close to shore. You can often spot them from your terrace.</p>
-
-<h3>What to do</h3>
-
-<ul>
-<li><p>Charter a private yacht to El Arco and watch for whales along the way.</p></li>
-<li><p>Spend a day in the art galleries and restaurants of San José del Cabo, or drive up to Todos Santos.</p></li>
-<li><p>Play one of the region's oceanfront golf courses.</p></li>
-</ul>
-
-<h3>Where to stay</h3>
-
-<ul>
-<li><p><a href="/hotels/las-ventanas-al-paraiso-a-rosewood-resort"><strong>Las Ventanas al Paraíso, A Rosewood Resort</strong></a>: Our favorite in Los Cabos for its service and its ocean-view suites, many with private plunge pools.</p></li>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6164352/oneonly-palmilla" target="_blank" rel="noopener noreferrer"><strong>One&amp;Only Palmilla</strong></a>: A Los Cabos classic with butler service, a Michelin-starred restaurant and easy access to a swimmable beach.</p></li>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6775554/esperanza-auberge-collection" target="_blank" rel="noopener noreferrer"><strong>Esperanza, Auberge Collection</strong></a>: Set on a private beach between two bluffs, with casitas, villas and one of the best spas in Cabo.</p></li>
-<li><p><a href="/hotels/four-seasons-resort-cabo-del-sol"><strong>Four Seasons Resort Cabo del Sol</strong></a>: A newer resort on a stretch of coast near Cabo San Lucas, with relaxed Four Seasons service and plenty for families.</p></li>
-</ul>
-
-<figure><img src="/property-images/four-seasons-resort-cabo-del-sol/01-pool.jpg" alt="Palm-lined pool at Four Seasons Resort Cabo del Sol overlooking the Pacific in Los Cabos" loading="lazy"></figure>
-
-<p>Planning a longer stay? Our <a href="/post/the-ultimate-cabo-san-lucas-travel-guide">Cabo San Lucas travel guide</a> covers dining, experiences and more hotels.</p>
-
-<h2 id="thailand">6. Thailand</h2>
-
-<figure><img src="/blog-images/3-top-honeymoon-destinations-for-february/six-senses-yao-noi-resort-aerial.png" alt="Aerial view of Six Senses Yao Noi villas in tropical forest above Phang Nga Bay, Thailand" loading="lazy"></figure>
-
-<p><strong>Best for:</strong> travelers who want beaches and culture in one trip, honeymooners, and families with older kids.</p>
-
-<h3>Why go in January</h3>
-
-<p>January falls in Thailand's cool, dry season. On the Andaman coast around Phuket and Phang Nga Bay, the seas are calm and the skies are clear, while the north is fresh and comfortable for exploring temples and hill country. It is the ideal month to pair a few days of culture with a week on the beach.</p>
-
-<h3>What to do</h3>
-
-<ul>
-<li><p>Cruise Phang Nga Bay's limestone islands on a private longtail or yacht.</p></li>
-<li><p>Explore the temples and hill country of the Golden Triangle in the north.</p></li>
-<li><p>Start or finish with a few nights in Bangkok for the food scene.</p></li>
-</ul>
-
-<h3>Where to stay</h3>
-
-<ul>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6163767/amanpuri" target="_blank" rel="noopener noreferrer"><strong>Amanpuri</strong></a>: Aman's first resort, on a coconut-palm headland on Phuket's west coast, with thatched pavilions and a quiet, timeless feel.</p></li>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/15622011/rosewood-phuket" target="_blank" rel="noopener noreferrer"><strong>Rosewood Phuket</strong></a>: Beachfront pavilions on Emerald Bay with a strong focus on wellness, and an easy base for exploring the island.</p></li>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6163897/six-senses-yao-noi" target="_blank" rel="noopener noreferrer"><strong>Six Senses Yao Noi</strong></a>: Hilltop pool villas on an island in Phang Nga Bay, with some of the most dramatic views in Thailand.</p></li>
-<li><p><strong>Four Seasons Tented Camp Golden Triangle</strong>: An all-inclusive tented camp in the jungle where Thailand, Laos and Myanmar meet. The perfect contrast to a beach stay.</p></li>
-</ul>
-
-<figure><img src="/blog-images/3-top-honeymoon-destinations-for-february/golden-triangle-where-thailand-meets-laos-and-myanmar.png" alt="Morning mist over the Golden Triangle, where Thailand, Laos and Myanmar meet" loading="lazy"></figure>
-
-<p>For more on where to stay, see our guide to the <a href="/post/luxury-escapes-in-thailand-discover-the-top-hotels-and-resorts-for-an-unforgettable-experience">top luxury resorts in Thailand</a>.</p>
-
-<h2 id="cape-town">7. Cape Town and the Winelands</h2>
-
-<figure><img src="/itinerary-images/safari-and-beach/property-01-ellerman-house.jpg" alt="Ellerman House above Bantry Bay, Cape Town, with the Atlantic Ocean and mountains beyond" loading="lazy"></figure>
-
-<p><strong>Best for:</strong> food and wine lovers, design lovers, and travelers adding a safari to a city stay.</p>
-
-<h3>Why go in January</h3>
-
-<p>January is summer in Cape Town: long, sunny days, beach afternoons on the Atlantic Seaboard and the Winelands at their most lush. It is also an easy pairing with a safari. In the Greater Kruger it is green season, when the bush is lush and full of young animals, and our partner lodges like <a href="/hotels/royal-malewane">Royal Malewane</a> are a short flight away.</p>
-
-<h3>What to do</h3>
-
-<ul>
-<li><p>Ride the cableway or hike up Table Mountain on a clear morning.</p></li>
-<li><p>Drive the Cape Peninsula to Cape Point and the penguins at Boulders Beach.</p></li>
-<li><p>Spend a day or two tasting your way through Franschhoek and Stellenbosch.</p></li>
-</ul>
-
-<h3>Where to stay</h3>
-
-<ul>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6164228/ellerman-house" target="_blank" rel="noopener noreferrer"><strong>Ellerman House</strong></a>: A grand, intimate house above Bantry Bay with ocean views, an important South African art collection and an exceptional wine gallery.</p></li>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/15499149/the-silo-hotel" target="_blank" rel="noopener noreferrer"><strong>The Silo Hotel</strong></a>: A landmark conversion of a historic grain silo at the V&amp;A Waterfront, above the Zeitz Museum of Contemporary Art Africa, with jewel-like windows and sweeping views.</p></li>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6164195/la-residence" target="_blank" rel="noopener noreferrer"><strong>La Residence</strong></a>: A small, romantic estate in the Franschhoek Valley, the ideal way to add a few days in the Winelands.</p></li>
-</ul>
-
-<h2 id="patagonia">8. Patagonia</h2>
-
-<figure><img src="/property-images/awasi-patagonia/02-torres-del-paine.webp" alt="The granite towers of Torres del Paine National Park in Chilean Patagonia" loading="lazy"></figure>
-
-<p><strong>Best for:</strong> hikers, photographers, and travelers who want a true wilderness adventure with every comfort.</p>
-
-<h3>Why go in January</h3>
-
-<p>January is the height of summer in Chilean Patagonia, with the longest daylight hours of the year for hiking, horseback riding and wildlife. Torres del Paine is at its most accessible, and the best lodges include guided excursions every day, so all you have to decide is how active you want to be.</p>
-
-<h3>What to do</h3>
-
-<ul>
-<li><p>Hike to the base of the Torres or walk sections of the W Trek with a private guide.</p></li>
-<li><p>Go puma tracking with expert trackers.</p></li>
-<li><p>Ride with local gauchos across the estancias of the steppe.</p></li>
-</ul>
-
-<h3>Where to stay</h3>
-
-<ul>
-<li><p><a href="/hotels/awasi-patagonia"><strong>Awasi Patagonia</strong></a>: Private villas facing the Torres del Paine massif, each paired with its own guide and vehicle so every day is planned around you. All-inclusive.</p></li>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/13111656/tierra-patagonia" target="_blank" rel="noopener noreferrer"><strong>Tierra Patagonia</strong></a>: A sculptural, low-slung lodge above Lake Sarmiento with a spa, indoor pool and views of the Paine Massif. All-inclusive.</p></li>
-<li><p><a href="https://www.virtuoso.com/advisor/wilsschu27955/hotels/6163774/explora-torres-del-paine" target="_blank" rel="noopener noreferrer"><strong>Explora Torres del Paine</strong></a>: The original Patagonia adventure lodge, on the shores of Lake Pehoé, with a large menu of guided explorations. All-inclusive.</p></li>
-</ul>
-
-<figure><img src="/blog-images/3-top-honeymoon-destinations-for-february/tierra-patagonia-outdoor-jacuzzi.png" alt="Outdoor hot tub at Tierra Patagonia with Torres del Paine mountain views, Chile" loading="lazy"></figure>
-
-<p>Patagonia is just as good in February. See our picks for <a href="/post/3-top-honeymoon-destinations-for-february">February</a> for more ideas.</p>
-
-<h2>Preferred-Partner Perks We Arrange</h2>
-
-<p>Most of the hotels in this guide are partners through our Virtuoso and preferred-partner programs. When you book with us, eligible stays typically include perks such as:</p>
-
-<ul>
-<li><p><strong>Daily breakfast</strong> for two</p></li>
-<li><p><strong>A hotel or resort credit</strong>, often $100, for dining or the spa</p></li>
-<li><p><strong>A room upgrade on arrival</strong>, when available</p></li>
-<li><p><strong>Early check-in and late check-out</strong>, when available</p></li>
-</ul>
-
-<p>Perks vary by hotel and are confirmed at booking. Rates are the same as the hotel's own website rate, with the perks added on top.</p>
-
-<h2>Frequently Asked Questions</h2>
-
-<h3>Where is the best place to travel in January?</h3>
-
-<p>It depends on the trip you want. For an easy, warm escape from the US, St. Lucia and Los Cabos. For a once-in-a-lifetime beach, the Maldives. For culture and food, Cartagena or Cape Town. For adventure in summer weather, New Zealand or Patagonia. Thailand gives you beaches and culture in one trip.</p>
-
-<h3>Where is warm in January that is easy to reach from the US?</h3>
-
-<p>St. Lucia, Los Cabos and Cartagena are all in their dry, sunny season in January and are a direct flight from several US cities. Cabo is the easiest for the West Coast; St. Lucia and Cartagena are a short hop from the East Coast and the South.</p>
-
-<h3>Is January a good month for a honeymoon?</h3>
-
-<p>Yes. January is one of the strongest honeymoon months of the year. The Maldives and St. Lucia are in peak beach season, and New Zealand and Patagonia are in summer for couples who want adventure. Our guide to the <a href="/post/25-of-the-best-honeymoon-destinations-around-the-world">best honeymoon destinations around the world</a> has more ideas.</p>
-
-<h3>How far in advance should I book a January trip?</h3>
-
-<p>For January 2027, as soon as you can. The weeks around New Year fill first, and mid to late January usually has more choice. For the Maldives, New Zealand and Patagonia, where the best lodges are small, we recommend booking six to nine months ahead for the following January.</p>
-
-<h3>How do you get to the Maldives from the US?</h3>
-
-<p>There are no nonstop flights from the US. Most travelers connect through Dubai, Doha or Istanbul, and the total journey is usually around 18 to 22 hours depending on your departure city. Resorts are then reached by speedboat or seaplane from Malé, which we arrange with your stay.</p>
-
-<h3>Is January summer in New Zealand, Patagonia and Cape Town?</h3>
-
-<p>Yes. All three are in the Southern Hemisphere, so January is peak summer, with long days and the best conditions for hiking, wine country and time outdoors.</p>
-
-<h2>Start Planning Your January Trip</h2>
-
-<p>Whether you are dreaming of a long weekend in Cartagena or three weeks across New Zealand, we would love to help you plan it, with the right hotel, the right room and our perks where they apply. <a href="/inquire-trip">Tell us about your trip</a> and we will be in touch.</p>
 `
     },
     'top-honeymoon-destinations-for-april': {
